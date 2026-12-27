@@ -1,0 +1,627 @@
+
+/* ========================================
+   ABOUT ME — EDITORIAL DESIGN
+======================================== */
+
+.aboutPage {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100svh - var(--header-height));
+  width: 100%;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  padding: 50px 5.5% 65px;
+  background: var(--background);
+  color: var(--foreground);
+
+ border-bottom: none;
+}
+
+.aboutLayout {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+  grid-template-columns: 37% minmax(0, 1fr);
+  align-items: center;
+  gap: 5%;
+
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   BACKGROUND WIREFRAME WAVES
+======================================== */
+
+.backgroundWaves {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.backgroundWaves svg {
+  position: absolute;
+  stroke: var(--primary);
+  stroke-width: 0.8;
+  opacity: 0.16;
+}
+
+.waveTop {
+  top: -8%;
+  right: -9%;
+  width: 48%;
+  animation: waveFloat 15s ease-in-out infinite alternate;
+}
+
+.waveBottomLeft {
+  bottom: -10%;
+  left: -9%;
+  width: 35%;
+  animation: waveFloat 19s ease-in-out infinite alternate;
+}
+
+.waveBottomRight {
+  bottom: -10%;
+  right: -7%;
+  width: 38%;
+  animation: waveFloat 17s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes waveFloat {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(18px);
+  }
+}
+
+/* ========================================
+   PORTRAIT COMPOSITION
+======================================== */
+
+.portraitSection {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.portraitComposition {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  aspect-ratio: 600 / 650;
+}
+
+.burgundyArch {
+  position: absolute;
+  top: 4%;
+  left: 1%;
+  width: 76%;
+  height: 86%;
+
+  border-radius: 48% 48% 10% 10% / 35% 35% 7% 7%;
+
+  background: linear-gradient(
+    160deg,
+    #800020 0%,
+    #9a3850 35%,
+    rgba(128, 0, 32, 0.12) 78%,
+    transparent 100%
+  );
+
+  z-index: 0;
+}
+
+.portraitOutline {
+  position: absolute;
+  top: 7%;
+  left: 10%;
+  width: 77%;
+  height: 87%;
+
+  padding: 8px;
+
+  border: 1px solid var(--primary);
+  border-radius: 50% 50% 12% 12% / 36% 36% 7% 7%;
+
+  z-index: 2;
+}
+
+.portraitFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  background: var(--muted);
+
+  border-radius: 50% 50% 12% 12% / 36% 36% 7% 7%;
+}
+
+.portraitImage {
+  object-fit: cover;
+  object-position: center;
+  transform: rotate(-90deg) scale(1.25);
+}
+
+/* ========================================
+   PORTRAIT ORBIT
+======================================== */
+
+.orbitBack,
+.orbitFront {
+  position: absolute;
+  inset: 0;
+  color: var(--primary);
+  pointer-events: none;
+}
+
+.orbitBack {
+  z-index: 1;
+  opacity: 0.8;
+}
+
+.orbitFront {
+  z-index: 4;
+}
+
+.orbitBack svg,
+.orbitFront svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Small geometric orbital detail */
+
+.orbitAccent {
+  position: absolute;
+  top: 9%;
+  right: 9%;
+  width: 36px;
+  height: 36px;
+
+  border: 1px solid var(--primary);
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+
+  animation: accentFloat 6s ease-in-out infinite;
+  z-index: 5;
+}
+
+.orbitAccent span {
+  width: 11px;
+  height: 11px;
+  background: var(--primary);
+  transform: rotate(45deg);
+}
+
+@keyframes accentFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* ========================================
+   INTRODUCTION
+======================================== */
+
+.aboutContent {
+  position: relative;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  color: var(--primary);
+
+  font-size: clamp(11px, 0.95vw, 16px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+
+  margin-bottom: 20px;
+}
+
+.eyebrowLine {
+  width: 100px;
+  height: 1px;
+  background: var(--primary);
+}
+
+.heading {
+  margin: 0;
+
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(64px, 6.6vw, 116px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.heading em {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.profession {
+  margin: 20px 0 0;
+
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: clamp(14px, 1.15vw, 21px);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.profession span {
+  color: var(--primary);
+}
+
+.introduction {
+  max-width: 850px;
+  margin: 28px 0 0;
+
+  padding: 3px 0 3px 22px;
+  border-left: 3px solid var(--primary);
+
+  font-size: clamp(14px, 1.12vw, 19px);
+  line-height: 1.85;
+  font-weight: 400;
+}
+
+/* ========================================
+   WHAT I FOCUS ON
+======================================== */
+
+.focusSection {
+  margin-top: 32px;
+}
+
+.focusHeading {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.focusHeading h3 {
+  margin: 0;
+
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(27px, 2.4vw, 42px);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.focusHeading > span {
+  width: 75px;
+  height: 1px;
+  background: var(--primary);
+  opacity: 0.65;
+}
+
+.focusGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 24px;
+}
+
+.focusItem {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 12px;
+  min-width: 0;
+  min-height: 125px;
+  padding: 5px 14px 10px;
+
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+
+  transition: color 0.3s ease;
+}
+
+.focusItem:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+  right: 0;
+  top: 12%;
+  height: 76%;
+  width: 1px;
+
+  background: var(--primary);
+  opacity: 0.28;
+}
+
+.focusSymbol {
+  display: block;
+
+  width: clamp(54px, 5vw, 88px);
+  height: auto;
+
+  color: var(--primary);
+
+  transition:
+    transform 0.65s cubic-bezier(0.2, 0.7, 0.3, 1),
+    opacity 0.3s ease;
+}
+
+.focusItem > span {
+  max-width: 150px;
+
+  font-size: clamp(12px, 1.02vw, 17px);
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.focusItem:hover,
+.focusActive {
+  color: var(--primary);
+}
+
+.focusItem:hover .focusSymbol,
+.focusActive .focusSymbol {
+  transform: rotate(12deg) scale(1.08);
+}
+
+.focusDescription {
+  min-height: 30px;
+  margin-top: 8px;
+
+  color: var(--primary);
+
+  font-size: clamp(11px, 0.85vw, 14px);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ========================================
+   PERSONAL QUOTE
+======================================== */
+
+.quote {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 18px 0 0;
+  padding: 22px 42px;
+
+  min-height: 90px;
+  border-radius: 50px;
+
+  background: color-mix(
+    in srgb,
+    var(--primary) 5%,
+    transparent
+  );
+}
+
+.quote p {
+  margin: 0;
+
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(19px, 1.65vw, 29px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.quoteStart,
+.quoteEnd {
+  position: absolute;
+
+  font-family: Georgia, serif;
+  font-size: 62px;
+  line-height: 1;
+  color: var(--primary);
+  opacity: 0.8;
+}
+
+.quoteStart {
+  top: 6px;
+  left: 15px;
+}
+
+.quoteEnd {
+  bottom: -20px;
+  right: 15px;
+}
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+:global(.dark) .burgundyArch {
+  background: linear-gradient(
+    160deg,
+    #888888 0%,
+    #4a4a4a 40%,
+    rgba(192, 192, 192, 0.08) 80%,
+    transparent 100%
+  );
+}
+
+:global(.dark) .backgroundWaves svg {
+  opacity: 0.1;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1100px) {
+  .aboutPage {
+    padding: 45px 5% 55px;
+  }
+
+  .aboutLayout {
+    grid-template-columns: 36% minmax(0, 1fr);
+    gap: 5%;
+  }
+
+  .heading {
+    font-size: clamp(52px, 6.5vw, 80px);
+  }
+
+  .introduction {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .focusItem {
+    padding: 5px 8px 10px;
+    min-height: 105px;
+  }
+
+  .focusItem > span {
+    font-size: 12px;
+  }
+
+  .focusSection {
+    margin-top: 24px;
+  }
+
+  .quote {
+    padding: 18px 35px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+  .aboutPage {
+    padding: 30px 6% 50px;
+  }
+
+  .aboutLayout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .portraitComposition {
+    width: 90%;
+    max-width: 420px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    margin-bottom: 18px;
+  }
+
+  .eyebrowLine {
+    width: 65px;
+  }
+
+  .heading {
+    font-size: clamp(52px, 12vw, 80px);
+  }
+
+  .profession {
+    font-size: 15px;
+    margin-top: 16px;
+  }
+
+  .introduction {
+    margin-top: 24px;
+    padding-left: 16px;
+    font-size: 15px;
+  }
+
+  .focusGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+
+  .focusItem {
+    min-height: 110px;
+  }
+
+  .focusItem:nth-child(2)::after {
+    display: none;
+  }
+
+  .focusSymbol {
+    width: 66px;
+  }
+
+  .focusItem > span {
+    font-size: 14px;
+  }
+
+  .focusDescription {
+    min-height: 40px;
+    font-size: 12px;
+  }
+
+  .quote {
+    border-radius: 25px;
+    padding: 24px 30px;
+  }
+
+  .quote p {
+    font-size: 23px;
+  }
+
+  .waveTop {
+    width: 80%;
+  }
+
+  .waveBottomLeft,
+  .waveBottomRight {
+    width: 60%;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .backgroundWaves svg,
+  .orbitAccent {
+    animation: none;
+  }
+
+  .focusSymbol {
+    transition: none;
+  }
+
+  .focusItem:hover .focusSymbol,
+  .focusActive .focusSymbol {
+    transform: none;
+  }
+}

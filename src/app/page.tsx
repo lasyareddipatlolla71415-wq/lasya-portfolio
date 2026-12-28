@@ -8,7 +8,6 @@ import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
-  ChevronDown,
   Download,
   Mail,
 } from "lucide-react";
@@ -126,7 +125,6 @@ function HomeIntro() {
       >
         <div className="reference-eyebrow">
           <span>Hello, I&apos;m</span>
-          <span className="reference-eyebrow-line" />
         </div>
 
         <h1 className="reference-name">
@@ -139,21 +137,15 @@ function HomeIntro() {
 
         <h2 className="reference-profession">
           Computer Science Undergraduate
-
-          <span className="reference-profession-divider">
-            {" | "}
-          </span>
-
+          <br />
           AI &amp; Software Development
         </h2>
 
         <p className="reference-description">
-          I&apos;m a third-year Computer Science undergraduate
-          at KL University, building web and AI applications
-          with Next.js, TypeScript, Python and FastAPI.
-          I previously led frontend development at Pavdhan
-          Technologies and contribute to open source,
-          including freeCodeCamp.
+          Third-year CS undergraduate at KL University,
+          building full-stack web and AI applications.
+          Former frontend lead at Pavdhan Technologies
+          and open-source contributor to freeCodeCamp.
         </p>
 
         {/* Main action buttons */}
@@ -257,32 +249,7 @@ function HomeIntro() {
         <WireframeWave />
       </motion.div>
 
-      {/* Scroll to About */}
 
-      <a
-        href="#about"
-        className="reference-scroll"
-      >
-        <span>Scroll to explore</span>
-
-        <motion.div
-          animate={
-            reducedMotion
-              ? undefined
-              : { y: [0, 4, 0] }
-          }
-          transition={{
-            duration: 2.8,
-            repeat: reducedMotion ? 0 : Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <ChevronDown
-            size={34}
-            strokeWidth={1.4}
-          />
-        </motion.div>
-      </a>
     </section>
   );
 }

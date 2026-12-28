@@ -347,6 +347,29 @@ button:focus-visible {
   background: var(--primary);
 }
 
+.reference-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: clamp(11px, 0.85vw, 13px);
+  font-weight: 500;
+  color: var(--secondary);
+  letter-spacing: 0.04em;
+}
+
+.reference-availability-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px #22c55e26;
+  flex-shrink: 0;
+}
+
 .reference-name {
   margin: 0;
   font-family: var(--font-heading), Georgia, serif;
@@ -973,4 +996,43 @@ main {
   .portfolio-section + .portfolio-section {
     margin-top: 30px;
   }
+}
+/* GLOBAL PROFESSIONAL TYPOGRAPHY */
+
+:root {
+  --font-heading: var(--font-body);
+}
+
+html body {
+  font-family: var(--font-body), "Inter", sans-serif;
+}
+
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6 {
+  font-family: var(--font-body), "Inter", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+body em,
+body i {
+  font-family: inherit !important;
+  font-style: normal !important;
+}
+
+body button,
+body input,
+body textarea,
+body select {
+  font-family: inherit;
+}
+
+body p {
+  line-height: 1.7;
 }

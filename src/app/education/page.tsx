@@ -16,7 +16,11 @@ const milestones = [
 export default function EducationPage(){
  const [selected,setSelected]=useState(2); const stage=stages[selected];
  return <section className={s.page}>
- <header className={s.hero}><div className={s.campus} aria-hidden="true"/><div className={s.intro}><div className={s.eyebrow}>Education &amp; Journey <span/></div><h1>My Academic<br/><em>Journey.</em></h1><p>A journey of continuous learning, growth<br className={s.desktop}/> and real-world problem solving.</p></div></header>
+ <header className={s.hero}><div className={s.campus} aria-hidden="true"/><div className={s.intro}><div className={s.eyebrow}>Education &amp; Journey
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={s.eyebrowStar}>
+            <path d="M12 2 L13.5 9.5 L21 12 L13.5 14.5 L12 22 L10.5 14.5 L3 12 L10.5 9.5 Z" />
+          </svg>
+        </div><h1>My Academic<br/><em>Journey.</em></h1><p>A journey of continuous learning, growth<br className={s.desktop}/> and real-world problem solving.</p></div></header>
  <div className={s.timeline} aria-label="Academic timeline">
  <svg className={s.curve} viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 C130 20 220 85 330 68 S470 25 600 54 S750 78 850 49" fill="none" stroke="currentColor" strokeWidth="2.5"/><path d="M850 49 C1000 90 1040 35 1200 5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="7 6"/></svg>
  {stages.map((item,i)=><button key={item.title} type="button" className={`${s.stage} ${selected===i?s.active:""}`} aria-pressed={selected===i} onPointerEnter={e=>{if(e.pointerType==="mouse")setSelected(i)}} onFocus={()=>setSelected(i)} onClick={()=>setSelected(i)}><span className={s.stageIcon}><item.icon size={32}/></span><span className={s.stageText}><strong>{item.title}</strong><small>{item.subtitle}</small><span className={s.years}>{item.years}</span></span><span className={s.dot}/></button>)}

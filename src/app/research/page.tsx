@@ -1,22 +1,15 @@
 
 "use client";
 
-import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+
 import {
   BookOpen,
   ArrowUpRight,
-  Database,
-  MessageCircle,
   ShieldCheck,
-  BrainCircuit,
   Network,
-  Search,
   Headphones,
   Eye,
-  ChevronLeft,
-  ChevronRight,
-  Scale,
-  BarChart3,
   FileText,
 } from "lucide-react";
 
@@ -29,18 +22,12 @@ const papers = [
       "A Survey on Bias Detection and Mitigation Techniques",
     category: "Conference Paper",
     status: "Accepted for Presentation",
-    author: "Patlolla Lasya Reddi · Co-authored Conference Paper",
+    author:
+      "Patlolla Lasya Reddi · Co-authored Conference Paper",
     description:
       "A survey exploring bias detection, fairness evaluation and mitigation techniques in artificial intelligence, with an emphasis on developing more responsible and equitable AI systems.",
-    note: "Accepted for presentation. Publication pending.",
-    nodes: [
-      "Bias Detection",
-      "Fairness Evaluation",
-      "Mitigation Techniques",
-      "Responsible AI",
-    ],
-    icons: [Search, Scale, BarChart3, ShieldCheck],
-    core: Scale,
+    note: "Publication pending.",
+    icon: BookOpen,
     links: [],
   },
   {
@@ -48,18 +35,12 @@ const papers = [
     subtitle: "Exploring Fairness in AI Systems",
     category: "Technical Article",
     status: "Published Article · MongoDB Feature",
-    author: "Patlolla Lasya Reddi · Technical Writing",
+    author:
+      "Patlolla Lasya Reddi · Technical Writing",
     description:
       "A technical article exploring fairness analysis in artificial intelligence and the importance of identifying potential bias in machine learning systems.",
     note: "Featured by MongoDB.",
-    nodes: [
-      "Fairness Analysis",
-      "Bias Identification",
-      "Model Evaluation",
-      "Responsible AI",
-    ],
-    icons: [Scale, Search, BarChart3, ShieldCheck],
-    core: FileText,
+    icon: FileText,
     links: [
       {
         label: "Read Full Article",
@@ -97,179 +78,170 @@ const interests = [
 ];
 
 export default function Research() {
-  const [index, setIndex] = useState(0);
-
-  const paper = papers[index];
-  const CoreIcon = paper.core;
-
-  function previousPaper() {
-    setIndex(
-      (current) =>
-        (current - 1 + papers.length) % papers.length
-    );
-  }
-
-  function nextPaper() {
-    setIndex(
-      (current) => (current + 1) % papers.length
-    );
-  }
+  const reduceMotion = useReducedMotion();
 
   return (
     <section className={s.page}>
-      <header className={s.hero}>
-        <div>
+      {/* RESEARCH HEADER */}
+
+      <motion.header
+        className={s.hero}
+        initial={
+          reduceMotion
+            ? false
+            : { opacity: 0, y: 20 }
+        }
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: reduceMotion ? 0 : 0.65 }}
+      >
+        <div className={s.intro}>
           <p className={s.eyebrow}>
             RESEARCH & PUBLICATIONS
+            <span />
           </p>
 
           <h1>
-            Research & <em>Publications</em>
+            Research &amp; <em>Publications</em>
           </h1>
 
-          <p>
+          <p className={s.introDescription}>
             Exploring, analysing and building intelligent
             solutions through research.
           </p>
         </div>
 
-        <img
-          src="/research-books.webp"
-          alt="Research and publications books"
-        />
-      </header>
+        <div className={s.heroImage}>
+          <img
+            src="/research-books.webp"
+            alt="Research and publications books"
+          />
+        </div>
+      </motion.header>
 
-      <article className={s.panel} key={paper.title}>
-        <div className={s.copy}>
-          <span className={s.pill}>
-            <BookOpen size={19} />
-            {paper.category}
-          </span>
+      {/* PUBLICATIONS */}
 
-          <h2>
-            <em>{paper.title}:</em> {paper.subtitle}
-          </h2>
+      <div className={s.publications}>
+        {papers.map((paper, index) => {
+          const Icon = paper.icon;
 
-          <p className={s.status}>
-            {paper.status}
-          </p>
-
-          <p className={s.author}>
-            {paper.author}
-          </p>
-
-          <p className={s.description}>
-            {paper.description}
-          </p>
-
-          <p className={s.note}>
-            {paper.note}
-          </p>
-
-          {paper.links.length > 0 && (
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "12px",
-                marginTop: "20px",
+          return (
+            <motion.article
+              key={paper.title}
+              className={s.panel}
+              initial={
+                reduceMotion
+                  ? false
+                  : { opacity: 0, y: 25 }
+              }
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+                amount: 0.15,
+              }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.6,
+                delay: reduceMotion ? 0 : index * 0.15,
               }}
             >
-              {paper.links.map((link) => (
-                <a
-                  key={link.url}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "10px",
-                    padding: "12px 20px",
-                    border: "1px solid var(--primary)",
-                    borderRadius: "30px",
-                    color: "var(--primary)",
-                    fontSize: "14px",
-                    fontWeight: 600,
-                  }}
-                >
-                  {link.label}
-                  <ArrowUpRight size={17} />
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
+              <div className={s.panelTop}>
+                <span className={s.pill}>
+                  <Icon
+                    size={17}
+                    strokeWidth={1.7}
+                  />
 
-        <div className={s.diagram}>
-          <div className={s.core}>
-            <CoreIcon
-              size={62}
-              strokeWidth={1.2}
-            />
-          </div>
+                  {paper.category}
+                </span>
 
-          {paper.nodes.map((node, i) => {
-            const Icon = paper.icons[i];
-
-            return (
-              <div key={node} className={s.node}>
-                <Icon size={26} />
-                {node}
+                <span className={s.number}>
+                  0{index + 1}
+                </span>
               </div>
-            );
-          })}
-        </div>
-      </article>
 
-      <nav
-        className={s.nav}
-        aria-label="Research selection"
+              <div className={s.copy}>
+                <h2>{paper.title}</h2>
+
+                <h3>{paper.subtitle}</h3>
+
+                <p className={s.status}>
+                  {paper.status}
+                </p>
+
+                <p className={s.author}>
+                  {paper.author}
+                </p>
+
+                <p className={s.description}>
+                  {paper.description}
+                </p>
+
+                <p className={s.note}>
+                  {paper.note}
+                </p>
+              </div>
+
+              {paper.links.length > 0 && (
+                <div className={s.links}>
+                  {paper.links.map((link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link.label}
+
+                      <ArrowUpRight size={16} />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </motion.article>
+          );
+        })}
+      </div>
+
+      {/* RESEARCH INTERESTS */}
+
+      <motion.footer
+        className={s.interests}
+        initial={
+          reduceMotion
+            ? false
+            : { opacity: 0, y: 18 }
+        }
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: reduceMotion ? 0 : 0.6 }}
       >
-        <button
-          onClick={previousPaper}
-          aria-label="Previous research"
-        >
-          <ChevronLeft />
-        </button>
-
-        {papers.map((item, i) => (
-          <button
-            key={item.title}
-            className={
-              i === index ? s.active : ""
-            }
-            aria-label={item.title}
-            aria-pressed={i === index}
-            onClick={() => setIndex(i)}
-          />
-        ))}
-
-        <button
-          onClick={nextPaper}
-          aria-label="Next research"
-        >
-          <ChevronRight />
-        </button>
-      </nav>
-
-      <footer className={s.interests}>
         <h2>
           Research <em>Interests</em>
         </h2>
 
-        {interests.map((interest) => {
-          const Icon = interest.icon;
+        <div className={s.interestGrid}>
+          {interests.map((interest) => {
+            const Icon = interest.icon;
 
-          return (
-            <div key={interest.title}>
-              <Icon size={32} strokeWidth={1.5} />
-              <span>{interest.title}</span>
-            </div>
-          );
-        })}
-      </footer>
+            return (
+              <div
+                className={s.interest}
+                key={interest.title}
+              >
+                <Icon
+                  size={30}
+                  strokeWidth={1.5}
+                />
+
+                <span>{interest.title}</span>
+              </div>
+            );
+          })}
+        </div>
+      </motion.footer>
     </section>
   );
 }

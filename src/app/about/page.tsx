@@ -274,7 +274,6 @@ function AboutIntro() {
         >
           <div className={styles.eyebrow}>
             <span>About Me</span>
-            <span className={styles.eyebrowLine} />
           </div>
 
           <h1 className={styles.heading}>
@@ -283,7 +282,7 @@ function AboutIntro() {
 
           <h2 className={styles.profession}>
             Computer Science Undergraduate
-            <span> | </span>
+            <br />
             AI &amp; Software Development
           </h2>
 
@@ -298,7 +297,9 @@ function AboutIntro() {
           <div className={styles.focusSection}>
             <div className={styles.focusHeading}>
               <h3>What Drives Me</h3>
-              <span />
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={styles.focusStar}>
+                <path d="M12 2 L13.5 9.5 L21 12 L13.5 14.5 L12 22 L10.5 14.5 L3 12 L10.5 9.5 Z" />
+              </svg>
             </div>
 
             <div className={styles.focusGrid}>

@@ -320,6 +320,18 @@
   opacity: 0.65;
 }
 
+.focusStar {
+  color: var(--primary);
+  opacity: 0.85;
+  animation: starSpin 8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes starSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 .focusGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -649,7 +661,7 @@
 @media (max-width: 767px) {
  .aboutPage { min-height: auto; padding: 24px 6% 32px; }
  .aboutLayout { grid-template-columns: 1fr; gap: 20px; }
- .portraitComposition { width: 75%; max-width: 280px; }
+ .portraitComposition { width: 85%; max-width: 380px; }
  .heading { font-size: clamp(42px, 10vw, 64px); }
  .focusGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; }
  .focusDescription { min-height: 38px; }
@@ -660,17 +672,18 @@
 .introduction {
   max-width: 850px;
   margin: 16px 0 0;
-  padding: 0;
+  padding: 3px 0 3px 18px;
   border: none;
+  border-left: 3px solid var(--primary);
   color: var(--foreground);
   font-family: var(--font-body), Arial, sans-serif;
   font-size: clamp(14px, 1.05vw, 16px);
   font-weight: 400;
   font-style: normal;
-  line-height: 1.65;
+  line-height: 1.7;
 }
 .introduction p { margin: 0; color: inherit; font: inherit; }
 .introduction p + p { margin-top: 10px; }
 @media (max-width: 767px) {
-  .introduction { font-size: 15px; }
+  .introduction { font-size: 15px; padding-left: 14px; }
 }

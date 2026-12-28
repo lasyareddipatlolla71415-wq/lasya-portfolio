@@ -175,6 +175,7 @@ const skills: Skill[] = [
       ["GitHub", "github"],
       ["GitHub Actions", "githubactions"],
       ["Vercel", "vercel"],
+      ["Render", "render"],
       ["n8n"],
       ["Ollama"],
     ],
@@ -411,7 +412,9 @@ export default function SkillsPage() {
       <header className={styles.header}>
         <div className={styles.eyebrow}>
           Technical Skills
-          <span />
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={styles.eyebrowStar}>
+            <path d="M12 2 L13.5 9.5 L21 12 L13.5 14.5 L12 22 L10.5 14.5 L3 12 L10.5 9.5 Z" />
+          </svg>
         </div>
 
         <h1>
@@ -462,8 +465,10 @@ export default function SkillsPage() {
 
         <div className={styles.details}>
           <div className={styles.eyebrow}>
-            Selected Skill
-            <span />
+            {String(selected + 1).padStart(2, "0")} / {String(skills.length).padStart(2, "0")}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={styles.eyebrowStar}>
+              <path d="M12 2 L13.5 9.5 L21 12 L13.5 14.5 L12 22 L10.5 14.5 L3 12 L10.5 9.5 Z" />
+            </svg>
           </div>
 
           <AnimatePresence mode="wait">
@@ -496,7 +501,9 @@ export default function SkillsPage() {
 
               <div className={styles.eyebrow}>
                 Technologies I Use
-                <span />
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={styles.eyebrowStar}>
+                  <path d="M12 2 L13.5 9.5 L21 12 L13.5 14.5 L12 22 L10.5 14.5 L3 12 L10.5 9.5 Z" />
+                </svg>
               </div>
 
               <div className={styles.technologies}>
@@ -512,7 +519,9 @@ export default function SkillsPage() {
 
               <div className={styles.eyebrow}>
                 Practical Experience
-                <span />
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={styles.eyebrowStar}>
+                  <path d="M12 2 L13.5 9.5 L21 12 L13.5 14.5 L12 22 L10.5 14.5 L3 12 L10.5 9.5 Z" />
+                </svg>
               </div>
 
               <ul className={styles.experience}>

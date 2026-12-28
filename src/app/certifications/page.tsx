@@ -198,7 +198,10 @@ export default function CertificationsPage() {
         <header className={s.hero}>
           <div>
             <p className={s.eyebrow}>
-              CERTIFICATIONS & ACHIEVEMENTS
+              CERTIFICATIONS
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={s.eyebrowStar}>
+                <path d="M12 2 L13.5 9.5 L21 12 L13.5 14.5 L12 22 L10.5 14.5 L3 12 L10.5 9.5 Z" />
+              </svg>
             </p>
 
             <h1>
@@ -352,6 +355,9 @@ export default function CertificationsPage() {
       >
         <p className={s.eyebrow}>
           BEYOND THE CLASSROOM
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={s.eyebrowStar}>
+            <path d="M12 2 L13.5 9.5 L21 12 L13.5 14.5 L12 22 L10.5 14.5 L3 12 L10.5 9.5 Z" />
+          </svg>
         </p>
 
         <div className={s.heading}>

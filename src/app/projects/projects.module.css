@@ -31,6 +31,18 @@
   background: var(--primary);
 }
 
+.eyebrowStar {
+  color: var(--primary);
+  opacity: 0.85;
+  animation: starSpin 8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes starSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 .galleryHeader h1 {
   font-family: var(--font-heading), Georgia, serif;
   font-size: clamp(42px, 4.2vw, 72px);
@@ -163,6 +175,37 @@
   flex-direction: column;
   flex: 1;
   padding: 13px 6px 6px;
+}
+
+.cardMeta {
+  margin-bottom: 8px;
+}
+
+.categoryBadge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+  border-radius: 20px;
+  padding: 4px 10px;
+}
+
+.pendingBtn {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 18px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 13px;
+  background: var(--muted);
+  color: var(--secondary);
+  border: 1px solid var(--border);
+  cursor: not-allowed;
+  opacity: 0.7;
 }
 
 .card h3 {

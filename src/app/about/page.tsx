@@ -5,8 +5,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import styles from "./about.module.css";
-import MyStory from "./MyStory";
-import WhatDrivesMe from "./WhatDrivesMe";
+
+
 
 const focusAreas = [
   {
@@ -287,21 +287,17 @@ function AboutIntro() {
             AI &amp; Software Development
           </h2>
 
-          <p className={styles.introduction}>
-            I&apos;m Patlolla Lasya Reddi, a Computer Science
-            undergraduate at KL University, specializing in
-            Generative AI. I enjoy building intelligent software
-            that connects emerging technologies with real-world
-            problems. My interests span software engineering,
-            full-stack development, artificial intelligence,
-            and open-source technologies.
-          </p>
+          <div className={styles.introduction}>
+            <p>I&apos;m Patlolla Lasya Reddi, a third-year Computer Science undergraduate at KL University, specializing in Generative AI. My journey in technology began with programming fundamentals and gradually evolved into full-stack development, artificial intelligence, and open-source contributions.</p>
+            <p>I enjoy building intelligent and practical software solutions that address real-world challenges. My experience includes leading a seven-member frontend development team at Pavdhan Technologies, developing AI-powered applications, participating in hackathons, and contributing to open-source projects, including freeCodeCamp. Co-authoring a conference paper accepted for presentation has also strengthened my interest in research and responsible AI.</p>
+            <p>I am particularly interested in exploring how software engineering, artificial intelligence, and research can work together to create meaningful solutions. I approach every project as an opportunity to learn, experiment, and grow as a developer.</p>
+          </div>
 
           {/* FOCUS AREAS */}
 
           <div className={styles.focusSection}>
             <div className={styles.focusHeading}>
-              <h3>What I Focus On</h3>
+              <h3>What Drives Me</h3>
               <span />
             </div>
 
@@ -315,9 +311,9 @@ function AboutIntro() {
                       ? styles.focusActive
                       : ""
                   }`}
-                  onPointerEnter={() => setActiveFocus(index)}
-                  onPointerLeave={() => setActiveFocus(-1)}
-                  onFocus={() => setActiveFocus(index)}
+                  onPointerEnter={(event) => { if (event.pointerType === "mouse") setActiveFocus(index); }}
+                  onPointerLeave={(event) => { if (event.pointerType === "mouse") setActiveFocus(-1); }}
+                  onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) setActiveFocus(index); }}
                   onBlur={() => setActiveFocus(-1)}
                   onClick={() => {
                     setActiveFocus(
@@ -356,8 +352,7 @@ function AboutIntro() {
             <span className={styles.quoteStart}>“</span>
 
             <p>
-              I enjoy turning curiosity into projects,
-              and projects into real-world impact.
+              To build intelligent, scalable solutions that connect research, technology and real-world needs.
             </p>
 
             <span className={styles.quoteEnd}>”</span>
@@ -371,11 +366,5 @@ function AboutIntro() {
 
 
 export default function AboutPage() {
-  return (
-    <>
-      <AboutIntro />
-      <MyStory />
-      <WhatDrivesMe />
-    </>
-  );
+  return <AboutIntro />;
 }

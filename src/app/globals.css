@@ -963,3 +963,14 @@ main {
   .reference-actions, .reference-socials { margin-top: 20px; }
   .reference-scroll { bottom: 14px; gap: 6px; }
 }
+/* PORTFOLIO SECTION SPACING */
+
+.portfolio-section + .portfolio-section {
+  margin-top: clamp(35px, 4vw, 75px);
+}
+
+@media (max-width: 767px) {
+  .portfolio-section + .portfolio-section {
+    margin-top: 30px;
+  }
+}

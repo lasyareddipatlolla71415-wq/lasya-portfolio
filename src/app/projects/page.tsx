@@ -169,24 +169,191 @@ const projects = [
     "category": "Data Science"
   }
 ];
-const filters = ["All Projects","AI & ML","Web Development","Data Science","Tools & Utilities","Other Projects"];
-const filterIcons = [Grid2X2,Code2,Monitor,Database,Shield,Layers];
+const filters = [
+  "All Projects",
+  "AI & ML",
+  "Web Development",
+  "Data Science",
+  "Tools & Utilities",
+  "Other Projects",
+];
 
-type Project = typeof projects[number];
-const previewNames = ["doit", "resolve", "commitsense", "eventora", "medicycle", "assistly", "sudoku", "fairness"];
-function Preview({p,large=false}:{p:Project;large?:boolean}) {
- const name = large && p.name === "ResolveAI" ? "featured" : previewNames[projects.indexOf(p)];
- return <img className={`${s.preview} ${large?s.large:""}`} src={`/project-previews/${name}.webp`} alt={`${p.name} conceptual illustration`} />;
+const filterIcons = [
+  Grid2X2,
+  Code2,
+  Monitor,
+  Database,
+  Shield,
+  Layers,
+];
+
+type Project = (typeof projects)[number];
+
+const previewNames = [
+  "doit",
+  "resolve",
+  "commitsense",
+  "eventora",
+  "medicycle",
+  "assistly",
+  "sudoku",
+  "fairness",
+];
+
+function Preview({
+  p,
+  large = false,
+}: {
+  p: Project;
+  large?: boolean;
+}) {
+  const name = previewNames[projects.indexOf(p)];
+
+  return (
+    <img
+      className={`${s.preview} ${large ? s.large : ""}`}
+      src={`/project-previews/${name}.webp`}
+      alt={`${p.name} conceptual illustration`}
+    />
+  );
 }
-export default function ProjectsPage(){
- const [filter,setFilter]=useState("All Projects"); const [detail,setDetail]=useState<Project|null>(null);
- const featured=projects[1]; const visible=projects.filter(p=>filter==="All Projects"||p.category===filter);
- return <section className={s.page}>
- <div className={s.hero}><header className={s.intro}><div className={s.eyebrow}>MY WORK <span/></div><h1>Projects &amp;<br/><em>Case Studies</em></h1><p>A journey of building, learning and solving real-world problems with technology.</p><a className={s.primary} href="#project-gallery">Explore My Work <ArrowRight size={18}/></a></header>
- <article className={s.featured}><div className={s.featureCopy}><span className={s.featureBadge}><Star size={15} fill="currentColor"/> Featured Project</span><h2>{featured.name}</h2><h3>Intelligent IT Support &amp; Troubleshooting</h3><p>{featured.description}</p><div className={s.tags}>{featured.tech.map(t=><span key={t}>{t}</span>)}</div><div className={s.actions}><a className={s.primary} href={featured.github} target="_blank" rel="noreferrer">View Project <ArrowUpRight size={17}/></a><button className={s.outline} onClick={()=>setDetail(featured)}>Learn More <ArrowRight size={17}/></button></div></div><div className={s.featureVisual}><Preview p={featured} large/><small>Conceptual illustration</small></div></article></div>
- <header id="project-gallery" className={s.galleryHeader}><div className={s.eyebrow}>SELECTED WORK <span/></div><h2>Explore <em>My Projects</em></h2><p>Eight projects across AI, software development and problem solving.</p><small>Project artwork is conceptual, not actual application screenshots or measured results.</small></header><div className={s.filters} aria-label="Project categories">{filters.map((f,i)=>{const Icon=filterIcons[i];return <button key={f} aria-pressed={filter===f} className={filter===f?s.active:""} onClick={()=>setFilter(f)}><Icon size={19}/>{f}</button>})}</div>
- <div className={s.gallery}>{visible.map(p=><article className={s.card} key={p.name}><div className={s.thumb}><Preview p={p}/><span className={s.status}>{p.name==="DoIt AI"?"In development":"Project"}</span></div><div className={s.cardBody}><h3>{p.name}</h3><p>{p.description}</p><div className={s.tags}>{p.tech.map(t=><span key={t}>{t}</span>)}</div><button className={s.details} onClick={()=>setDetail(p)}>View Details <ArrowRight size={16}/></button></div></article>)}</div>
- <footer className={s.footer}><Trophy size={25}/><strong>Hackathons &amp; Competitions</strong><span>BAH 2025 · Smart India Hackathon 2025 · OpenSourceX 2025 · GEN AI Automation Hackathon</span><button onClick={()=>{setFilter("All Projects");document.getElementById("project-gallery")?.scrollIntoView({behavior:"smooth"})}}>Explore All Projects <ArrowRight size={16}/></button></footer>
- {detail&&<div className={s.overlay} onClick={()=>setDetail(null)}><section className={s.modal} role="dialog" aria-modal="true" aria-label={detail.name} onClick={e=>e.stopPropagation()}><button className={s.close} aria-label="Close details" onClick={()=>setDetail(null)}><X/></button><h2>{detail.name}</h2><Preview p={detail} large/><small>Conceptual illustration</small><p>{detail.description}</p><div className={s.tags}>{detail.tech.map(t=><span key={t}>{t}</span>)}</div>{detail.github?<a className={s.primary} href={detail.github} target="_blank" rel="noreferrer">GitHub Repository <ArrowUpRight size={18}/></a>:<p>Repository link pending.</p>}</section></div>}
- </section>
+
+export default function ProjectsPage() {
+  const [filter, setFilter] = useState("All Projects");
+  const [detail, setDetail] = useState<Project | null>(null);
+
+  const visible = projects.filter(
+    (p) => filter === "All Projects" || p.category === filter
+  );
+
+  return (
+    <section className={s.page}>
+      <header id="project-gallery" className={s.galleryHeader}>
+        <div className={s.eyebrow}>
+          MY WORK <span />
+        </div>
+
+        <h1>
+          Projects &amp; <em>Case Studies.</em>
+        </h1>
+
+        <p>
+          A collection of projects across artificial intelligence,
+          software development and real-world problem solving.
+        </p>
+
+        <small>
+          Project artwork represents conceptual illustrations.
+        </small>
+      </header>
+
+      <div className={s.filters} aria-label="Project categories">
+        {filters.map((f, i) => {
+          const Icon = filterIcons[i];
+
+          return (
+            <button
+              key={f}
+              aria-pressed={filter === f}
+              className={filter === f ? s.active : ""}
+              onClick={() => setFilter(f)}
+            >
+              <Icon size={18} />
+              {f}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className={s.gallery}>
+        {visible.map((p) => (
+          <article className={s.card} key={p.name}>
+            <div className={s.thumb}>
+              <Preview p={p} />
+
+              <span className={s.status}>
+                {p.name === "DoIt AI"
+                  ? "In development"
+                  : "Project"}
+              </span>
+            </div>
+
+            <div className={s.cardBody}>
+              <h3>{p.name}</h3>
+
+              <p>{p.description}</p>
+
+              <div className={s.tags}>
+                {p.tech.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </div>
+
+              <button
+                className={s.details}
+                onClick={() => setDetail(p)}
+              >
+                View Details <ArrowRight size={16} />
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {detail && (
+        <div
+          className={s.overlay}
+          onClick={() => setDetail(null)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setDetail(null);
+          }}
+        >
+          <section
+            className={s.modal}
+            role="dialog"
+            aria-modal="true"
+            aria-label={detail.name}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              autoFocus
+              className={s.close}
+              aria-label="Close details"
+              onClick={() => setDetail(null)}
+            >
+              <X />
+            </button>
+
+            <h2>{detail.name}</h2>
+
+            <Preview p={detail} large />
+
+            <small>Conceptual illustration</small>
+
+            <p>{detail.description}</p>
+
+            <div className={s.tags}>
+              {detail.tech.map((t) => (
+                <span key={t}>{t}</span>
+              ))}
+            </div>
+
+            {detail.github ? (
+              <a
+                className={s.primary}
+                href={detail.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub Repository
+                <ArrowUpRight size={18} />
+              </a>
+            ) : (
+              <p>Repository link pending.</p>
+            )}
+          </section>
+        </div>
+      )}
+    </section>
+  );
 }

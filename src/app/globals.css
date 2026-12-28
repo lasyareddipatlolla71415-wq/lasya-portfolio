@@ -986,53 +986,42 @@ main {
   .reference-actions, .reference-socials { margin-top: 20px; }
   .reference-scroll { bottom: 14px; gap: 6px; }
 }
-/* PORTFOLIO SECTION SPACING */
 
-.portfolio-section + .portfolio-section {
-  margin-top: clamp(35px, 4vw, 75px);
-}
-
-@media (max-width: 767px) {
-  .portfolio-section + .portfolio-section {
-    margin-top: 30px;
-  }
-}
-/* GLOBAL PROFESSIONAL TYPOGRAPHY */
-
+/* Unified portfolio layout */
 :root {
-  --font-heading: var(--font-body);
+  --section-gutter: 6%;
+  --section-space: 64px;
+  --section-heading: clamp(36px, 3.5vw, 64px);
 }
-
-html body {
-  font-family: var(--font-body), "Inter", sans-serif;
+body { font-family: var(--font-body), Arial, sans-serif; }
+main > .portfolio-section { margin: 0; width: 100%; }
+main > .portfolio-section:not(#home) > section,
+main > .portfolio-section:not(#home) > div {
+  width: 100%; max-width: 1920px; margin-inline: auto;
+  padding-inline: var(--section-gutter) !important;
+  padding-block: var(--section-space) !important;
+  min-height: 0;
 }
-
-body h1,
-body h2,
-body h3,
-body h4,
-body h5,
-body h6 {
-  font-family: var(--font-body), "Inter", sans-serif !important;
+main > .portfolio-section:not(#home) h1 {
+  font-size: var(--section-heading) !important;
+  line-height: 1.12 !important;
+}
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  font-family: var(--font-body), Arial, sans-serif !important;
   font-style: normal !important;
-  font-weight: 600;
   letter-spacing: -0.035em;
-  line-height: 1.15;
 }
-
-body em,
-body i {
-  font-family: inherit !important;
-  font-style: normal !important;
-}
-
-body button,
-body input,
-body textarea,
-body select {
-  font-family: inherit;
-}
-
-body p {
-  line-height: 1.7;
+main em { font-family: inherit !important; font-style: normal !important; }
+main > .portfolio-section:not(#home) p { font-size: 16px; line-height: 1.7; }
+button, input, textarea, select { font-family: inherit; }
+.reference-home { border-bottom: 0; }
+.reference-intro { margin-left: var(--section-gutter); }
+.reference-name { font-size: clamp(48px, 5vw, 90px); line-height: 1.04; }
+.reference-name-accent { white-space: normal; }
+.reference-description { font-size: 16px; line-height: 1.7; }
+@media (max-width: 767px) {
+  :root { --section-gutter: 5%; --section-space: 40px; }
+  .reference-intro { margin-inline: var(--section-gutter); }
+  .reference-name { font-size: clamp(36px, 10vw, 64px); }
+  main > .portfolio-section:not(#home) p { font-size: 15px; }
 }

@@ -10,7 +10,7 @@ const projects = [
     "tech": ["Python", "FastAPI", "Gemini", "OpenCV"],
     "github": "https://github.com/lasyareddipatlolla71415-wq/DOTAI",
     "category": "AI & ML",
-    "preview": "doit"
+    "preview": "commitsense"
   },
   {
     "name": "ResolveAI",
@@ -18,7 +18,7 @@ const projects = [
     "tech": ["Python", "FastAPI", "LangChain", "RAG"],
     "github": "https://github.com/lasyareddipatlolla71415-wq/ResolveAI",
     "category": "AI & ML",
-    "preview": "resolve"
+    "preview": "doit"
   },
   {
     "name": "CommitSense",
@@ -26,7 +26,7 @@ const projects = [
     "tech": ["Next.js", "MongoDB", "Ollama", "GitHub Actions"],
     "github": "https://github.com/lasyareddipatlolla71415-wq/CommitSense",
     "category": "Tools & Utilities",
-    "preview": "commitsense"
+    "preview": "assistly"
   },
   {
     "name": "Real-Time Sudoku Solver",
@@ -42,7 +42,7 @@ const projects = [
     "tech": ["Python", "Responsible AI", "Fairness Analysis"],
     "github": "https://github.com/lasyareddipatlolla71415-wq/sMart-Fairness-Analyzer",
     "category": "Data Science",
-    "preview": "fairness"
+    "preview": "featured"
   },
 ];
 

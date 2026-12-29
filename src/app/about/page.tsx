@@ -1,7 +1,6 @@
 
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import styles from "./about.module.css";
@@ -218,14 +217,6 @@ function AboutIntro() {
 
             <div className={styles.portraitOutline}>
               <div className={styles.portraitFrame}>
-                <Image
-                  src="/about-portrait.jpg"
-                  alt="Portrait of Patlolla Lasya Reddi"
-                  fill
-                  priority
-                  sizes="(max-width: 767px) 80vw, 35vw"
-                  className={styles.portraitImage}
-                />
               </div>
             </div>
 

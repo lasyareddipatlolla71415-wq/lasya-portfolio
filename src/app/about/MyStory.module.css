@@ -355,3 +355,7 @@
 .scrollIndicator {
   display: none;
 }
+/* Hide personal portrait only */
+img[src*="about-portrait"] {
+  display: none !important;
+}
